@@ -1,69 +1,58 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Enrollment Post Checker — Free Tool for Coaches</title>
-<meta name="description" content="Paste your enrollment post. Get an instant 6-point check on whether it turns readers into applicants. Free, no signup.">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Enrollment Post Checker — soft-gate prototype</title>
+<meta property="og:title" content="Is your enrollment post missing the pieces that turn readers into applicants?">
+<meta property="og:description" content="Paste your caption. Get a free 6-point score in 10 seconds.">
 <style>
-*{box-sizing:border-box}body{font-family:-apple-system,system-ui,sans-serif;margin:0;color:#1e1e22;background:#faf7f2}
-.wrap{max-width:720px;margin:0 auto;padding:48px 20px 64px}
-.badge{display:inline-block;background:#f3e2d8;color:#c65a3c;padding:4px 12px;border-radius:20px;font-size:13px;font-weight:600}
-h1{font-size:36px;line-height:1.15;margin:16px 0 12px}
-.sub{color:#555;font-size:17px;line-height:1.6}
-.card{background:#fff;border:1px solid #ece5dc;border-radius:16px;padding:24px;margin-top:28px;box-shadow:0 2px 12px rgba(0,0,0,.04)}
-textarea{width:100%;height:170px;padding:14px;border:1px solid #ddd;border-radius:12px;font-size:15px;resize:vertical}
-.btn{background:#c65a3c;color:#fff;border:0;padding:14px 28px;border-radius:28px;font-size:16px;font-weight:600;cursor:pointer;margin-top:14px}
-.btn:hover{background:#b04e32}.ghost{background:none;color:#c65a3c;border:1px solid #e8c9bb;margin-left:8px}
-.score{font-size:44px;font-weight:800;margin:8px 0}.bar{height:10px;background:#f0e8e0;border-radius:6px;overflow:hidden}
-.fill{height:100%;background:#c65a3c;transition:width .5s}
-.item{padding:12px 0;border-bottom:1px solid #f3ede6}.item b{font-size:15px}.fix{color:#666;font-size:14px;margin-top:4px;line-height:1.55}
-.ok{color:#1a7f37;font-weight:700}.miss{color:#c65a3c;font-weight:700}
-.cta{background:#1e1e22;color:#fff;border-radius:16px;padding:28px;margin-top:28px}
-.cta a{color:#ffb59a;font-weight:700}
-h2{font-size:22px;margin:40px 0 12px}.faq p{color:#555;line-height:1.65}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:560px){.grid{grid-template-columns:1fr}}
-.mini{background:#fff;border:1px solid #ece5dc;border-radius:14px;padding:18px}.mini b{display:block;margin-bottom:6px}.mini span{color:#666;font-size:14px;line-height:1.55}
-footer{color:#999;font-size:13px;margin-top:48px;text-align:center}
-</style></head><body><div class="wrap">
-<span class="badge">Free tool · No signup</span>
-<h1>Does your enrollment post turn readers into applicants?</h1>
-<p class="sub">Paste your caption below. In 5 seconds you'll see which of the 6 conversion elements are present — and exactly how to fix the missing ones.</p>
-<div class="card">
-<textarea id="t" placeholder="Paste your enrollment post caption here..."></textarea>
-<button class="btn" onclick="check()">Check my post</button>
-<button class="btn ghost" onclick="demo()">Try an example</button>
-<div id="r"></div>
-</div>
-<h2>What we check</h2>
-<div class="grid">
-<div class="mini"><b>1. Who it's for</b><span>Named audience beats "everyone". Specificity is what makes the right person stop scrolling.</span></div>
-<div class="mini"><b>2. Deadline or start date</b><span>No date, no urgency. Enrollment posts without a window quietly die.</span></div>
-<div class="mini"><b>3. Limited spots</b><span>Real capacity limits, stated plainly. Never invented scarcity.</span></div>
-<div class="mini"><b>4. Proof</b><span>A client result or story. Proof belongs in the enrollment post, not buried 20 posts deep.</span></div>
-<div class="mini"><b>5. One clear CTA</b><span>DM a keyword, comment, or link in bio. One door, not three.</span></div>
-<div class="mini"><b>6. What happens next</b><span>Tell them what they get after they DM. Silence after the CTA kills applications.</span></div>
-</div>
-<div class="cta"><h2 style="margin-top:0;color:#fff">Want the full picture?</h2>
-<p style="line-height:1.65;color:#ddd">This checker looks at one post. A 7-day content &amp; conversion audit looks at your last 10 posts, 3 competitors, your profile path and your DM replies — delivered in 48–72 hours, fixed price, no retainer pitch.</p>
-<p>DM <b>AUDIT</b> to <a href="https://instagram.com/lanlanxiaoyi">@lanlanxiaoyi</a> on Instagram.</p></div>
-<h2>FAQ</h2><div class="faq">
-<p><b>Is this AI?</b> No. It's a transparent rule-based check of the 6 elements we audit manually. Nothing you paste leaves your browser.</p>
-<p><b>Who is this for?</b> Coaches and course creators running enrollment windows on Instagram.</p>
-<p><b>What score should I aim for?</b> 5–6 means your post is structurally sound. Below 4, fix the missing elements before you post again.</p>
-</div>
-<footer>Built by Lanlan · Content &amp; Conversion Audits · <a href="https://instagram.com/lanlanxiaoyi" style="color:#c65a3c">@lanlanxiaoyi</a></footer>
-</div>
-<script>
-const ITEMS=[
-['Who it is for',/for (women|men|moms|dads|coaches|beginners|creators|founders|you if|anyone who)/,'Name the audience in the first two lines, e.g. "For women 40+ who..."'],
-['Deadline or start date',/(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec|deadline|closes|closing|starts|starting|enrollment ends)/,'Add the exact close date or start date. "Soon" is not a deadline.'],
-['Limited spots',/(\d+\s*(spots|spaces|places|seats)|limited spots|few spots)/,'State real capacity, e.g. "6 spots for January". Only if true.'],
-['Proof or result',/(client|results?|lost \d|gained|helped|testimonial|transformation|before and after)/,'Add one concrete client outcome or story, even one line.'],
-['One clear CTA',/(dm|comment|link in bio|apply|message me)/,'Pick one action: "DM me OPERATOR" beats three options.'],
-['What happens next',/(i.ll send|you.ll get|next step|details|i.ll reply|within 24)/,'Say what happens after they DM, e.g. "I\'ll send details within 24h".']];
-function check(){const t=document.getElementById('t').value.toLowerCase();
-if(t.trim().length<20){document.getElementById('r').innerHTML='<p class="fix">Paste a bit more of your caption first.</p>';return}
-const res=ITEMS.map(i=>[i[0],i[1].test(t),i[2]]);const s=res.filter(i=>i[1]).length;
-const verdict=s>=5?'Structurally sound. Small tweaks only.':s>=3?'Close — the missing pieces below are costing you applications.':'This post is asking a lot of the reader. Fix the gaps below before reposting.';
-document.getElementById('r').innerHTML='<div class="score">'+s+'/6</div><div class="bar"><div class="fill" style="width:'+(s/6*100)+'%"></div></div><p class="sub" style="margin-top:12px">'+verdict+'</p>'+
-res.map(i=>'<div class="item"><span class="'+(i[1]?'ok':'miss')+'">'+(i[1]?'✓':'✗')+'</span> <b>'+i[0]+'</b>'+(i[1]?'':'<div class="fix">Fix: '+i[2]+'</div>')+'</div>').join('')+
-'<p class="fix" style="margin-top:16px">Want this done for your whole profile? DM <b>AUDIT</b> to <a href="https://instagram.com/lanlanxiaoyi" style="color:#c65a3c">@lanlanxiaoyi</a>.</p>';}
-function demo(){document.getElementById('t').value="Enrollment is open for my January coaching program! If you want to get stronger this year, now is the time. DM me for info.";check();}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0f1220;color:#f4f4f8}
+.wrap{max-width:880px;margin:0 auto;padding:40px 20px 64px}.badge{display:inline-block;padding:6px 10px;border:1px solid #3a3f63;border-radius:999px;color:#c9ccff;font-size:13px}
+h1{font-size:clamp(32px,6vw,56px);line-height:1.02;margin:18px 0 14px}.sub{color:#b9bdd6;font-size:18px;line-height:1.55;max-width:680px}
+.card{background:#171b31;border:1px solid #2a2f52;border-radius:20px;padding:22px;margin-top:26px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+textarea{width:100%;min-height:150px;border-radius:14px;border:1px solid #343a66;background:#0f1220;color:#fff;padding:16px;font-size:16px;line-height:1.5}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}button,a.btn{border:0;border-radius:12px;padding:13px 18px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}
+.primary{background:#7c5cff;color:white}.ghost{background:#232847;color:#e8e9ff}.small{color:#9aa0c3;font-size:13px;line-height:1.5}
+.score{font-size:64px;font-weight:900}.bar{height:12px;background:#262b4d;border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#7c5cff,#27d3a2);width:0;transition:.5s}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:16px}.item{background:#10142a;border:1px solid #2a2f52;border-radius:14px;padding:15px}.ok{color:#35e0aa}.miss{color:#ffb86b}
+.lock{position:relative;overflow:hidden}.blur{filter:blur(5px);user-select:none}.overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;background:rgba(15,18,32,.35)}
+.hidden{display:none}canvas{max-width:100%;border-radius:16px;margin-top:14px}
+</style></head><body><main class="wrap">
+<span class="badge">Free tool · 10 seconds · no sign-up</span>
+<h1>Is your enrollment post built to get applications?</h1>
+<p class="sub">Paste the caption. You’ll instantly see your score and the first three gaps. The detailed rewrite fixes are sent by DM — no fake follow-check, no email wall.</p>
+<section class="card"><label><b>1 · Paste your enrollment caption</b></label>
+<textarea id="cap" placeholder="Applications are open for January coaching for busy mums…"></textarea>
+<div class="row"><button class="primary" onclick="check()">Check my post →</button><button class="ghost" onclick="sample()">Try a sample</button></div>
+<p class="small">Runs locally in your browser. Your caption is not uploaded.</p></section>
+<section id="result" class="card hidden"><b>2 · Your result</b><div class="score"><span id="score">0</span>/6</div><div class="bar"><i id="bar"></i></div>
+<div id="items" class="grid"></div>
+<div class="row"><button class="ghost" onclick="rerun()">Edit &amp; re-check</button><button class="ghost" onclick="shareCard()">Download score card for Stories</button></div>
+<canvas id="cv" width="1080" height="1350" class="hidden"></canvas></section>
+<section id="gate" class="card hidden"><b>3 · Get the detailed fixes</b>
+<div class="lock" style="margin-top:14px"><div class="blur"><p>Rewrite for your opening hook…</p><p>Exact deadline + spots line to add…</p><p>Proof sentence that fits your program…</p><p>DM closing script for “how much?”…</p></div>
+<div class="overlay"><div><b>Follow @lanlanxiaoyi, then DM your score</b><p class="small">We reply with the fixes for your missing pieces. Honest soft gate: we don’t pretend to verify your follow.</p></div></div></div>
+<div class="row"><a class="btn primary" target="_blank" href="https://www.instagram.com/lanlanxiaoyi/">Follow @lanlanxiaoyi</a>
+<button class="ghost" onclick="copyDm()">Copy DM text</button></div><p id="dm" class="small"></p>
+<p class="small">Want the full picture? The paid 7-day Content &amp; Conversion Audit reviews your last 10 posts, 3 competitors, bio/pinned path and DM replies — founding price US$149, delivered in 48–72h.</p></section>
+</main><script>
+const checks=[
+["Clear audience",/\b(for|coaching|program|programme|women|men|mums|moms|founders|creators|coaches)\b/i,"Name exactly who this is for in the first two lines."],
+["Deadline",/\b(close[sd]?|deadline|by|until|jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec|\d{1,2}[\/.-]\d{1,2})\b/i,"Add a real closing date."],
+["Limited spots",/\b(\d+\s*(spots|places|seats)|limited|only)\b/i,"State how many spots are actually open."],
+["Proof",/\b(client|result|lost|gained|testimonial|before|after|helped|worked with)\b/i,"Add one concrete client outcome or credential."],
+["Call to action",/\b(dm|comment|apply|link in bio|message|reply)\b/i,"Tell readers the one next action."],
+["Next step explained",/\b(application|call|form|details|next step|how it works|start)\b/i,"Explain what happens after they DM/apply."]];
+let last=0,missing=[];
+function sample(){cap.value="January coaching is open for busy mums who want to lose weight without giving up family meals. Applications close Dec 30 and I have 4 spots. DM COACH and I will send the application details.";check()}
+function check(){const t=cap.value.trim();if(!t){alert("Paste a caption first");return}
+missing=[];let html="";checks.forEach(([name,re,fix])=>{const ok=re.test(t);if(!ok)missing.push(name);html+=`<div class="item"><b class="${ok?'ok':'miss'}">${ok?'✓':'○'} ${name}</b><p class="small">${ok?'Present in your caption.':fix}</p></div>`});
+last=6-missing.length;score.textContent=last;bar.style.width=(last/6*100)+"%";items.innerHTML=html;
+result.classList.remove("hidden");gate.classList.remove("hidden");
+dm.textContent=`DM text: AUDIT — I scored ${last}/6${missing.length?`, missing: ${missing.slice(0,3).join(", ")}`:""}. Please send my fixes.`;
+result.scrollIntoView({behavior:"smooth"})}
+function rerun(){cap.focus();cap.scrollIntoView({behavior:"smooth"})}
+function copyDm(){navigator.clipboard&&navigator.clipboard.writeText(dm.textContent.replace("DM text: ",""));dm.textContent+="  ✓ copied"}
+function shareCard(){const c=cv,x=c.getContext("2d");x.fillStyle="#0f1220";x.fillRect(0,0,1080,1350);x.fillStyle="#7c5cff";x.fillRect(0,0,1080,18);
+x.fillStyle="#fff";x.font="700 54px system-ui";x.fillText("My enrollment post",90,220);x.font="900 260px system-ui";x.fillText(last+"/6",90,520);
+x.font="400 42px system-ui";x.fillStyle="#c9ccff";x.fillText(missing.length?"Next fix: "+missing[0]:"Built to get applications.",90,650);
+x.fillText("Check yours — link in @lanlanxiaoyi bio",90,1120);cv.classList.remove("hidden");
+const a=document.createElement("a");a.download="enrollment-score.png";a.href=c.toDataURL("image/png");a.click()}
 </script></body></html>
