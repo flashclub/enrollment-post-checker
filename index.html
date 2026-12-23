@@ -1,0 +1,19 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Enrollment Post Checker — Free Tool</title>
+<style>body{font-family:system-ui,sans-serif;max-width:640px;margin:40px auto;padding:0 20px;color:#222}h1{font-size:28px}textarea{width:100%;height:160px;padding:12px;border:1px solid #ccc;border-radius:10px;font-size:15px}button{background:#c65a3c;color:#fff;border:0;padding:12px 24px;border-radius:24px;font-size:16px;cursor:pointer;margin-top:12px}.r{margin-top:20px;line-height:1.7}.ok{color:#1a7f37}.miss{color:#c65a3c}a{color:#c65a3c}</style></head>
+<body><h1>Enrollment Post Checker</h1>
+<p>Paste your enrollment post caption. We check the 6 things that turn readers into applicants.</p>
+<textarea id="t" placeholder="Paste your caption here..."></textarea><br>
+<button onclick="check()">Check my post</button>
+<div class="r" id="r"></div>
+<script>
+function check(){const t=document.getElementById('t').value.toLowerCase();const items=[
+['Clear who it is for',/for (women|men|moms|coaches|beginners|you if)/.test(t)],
+['Start date or deadline',/(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec|deadline|closes|starts)/.test(t)],
+['Limited spots stated',/(spots|spaces|places|seats)/.test(t)],
+['Proof or result',/(client|results|lost|gained|helped|testimonial)/.test(t)],
+['One clear CTA',/(dm|comment|link in bio|apply)/.test(t)],
+['What happens next',/(i.ll send|you.ll get|next step|details)/.test(t)]];
+let s=items.filter(i=>i[1]).length;
+document.getElementById('r').innerHTML='<b>Score: '+s+'/6</b><br>'+items.map(i=>'<span class="'+(i[1]?'ok':'miss')+'">'+(i[1]?'✓':'✗')+'</span> '+i[0]).join('<br>')+'<p>Want the full fix? DM <b>AUDIT</b> to <a href="https://instagram.com/lanlanxiaoyi">@lanlanxiaoyi</a> for a 7-day content & conversion audit.</p>';}
+</script></body></html>
