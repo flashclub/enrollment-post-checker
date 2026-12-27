@@ -24,7 +24,8 @@ textarea{width:100%;min-height:150px;border-radius:14px;border:1px solid #343a66
 <p class="small">Runs locally in your browser. Your caption is not uploaded.</p></section>
 <section id="result" class="card hidden"><b>2 · Your result</b><div class="score"><span id="score">0</span>/6</div><div class="bar"><i id="bar"></i></div>
 <div id="items" class="grid"></div>
-<div class="row"><button class="ghost" onclick="rerun()">Edit &amp; re-check</button><button class="ghost" onclick="shareCard()">Download score card for Stories</button></div>
+<p id="reflux" class="small"></p>
+<div class="row"><a class="btn primary" target="_blank" href="https://www.instagram.com/lanlanxiaoyi/">See today’s teardown</a><button class="ghost" onclick="rerun()">Edit &amp; re-check</button><button class="ghost" onclick="shareCard()">Download score card for Stories</button></div>
 <canvas id="cv" width="1080" height="1350" class="hidden"></canvas></section>
 <section class="card"><b>3 · One teardown a day</b><p class="small">Rule-based check — it reads structure, not quality. A low score means missing lines, not a bad offer.</p><div class="row"><a class="btn primary" target="_blank" href="https://www.instagram.com/lanlanxiaoyi/">Daily teardowns: @lanlanxiaoyi</a><button class="ghost" onclick="copyResult()">Copy result</button></div><p id="dm" class="small"></p></section>
 </main><script>
@@ -36,11 +37,13 @@ const checks=[
 ["Call to action",/\b(dm|comment|apply|link in bio|message|reply)\b/i,"Tell readers the one next action."],
 ["Next step explained",/\b(application|call|form|next step|how it works)\b/i,"Explain what happens after they apply."]];
 let last=0,missing=[];
+const SRC=["bio","demo","comment","threads"].includes(new URLSearchParams(location.search).get("src"))?new URLSearchParams(location.search).get("src"):"direct";document.body.dataset.src=SRC;
 function sample(){cap.value="January coaching is open for busy mums who want to lose weight without giving up family meals. Applications close Dec 30 and I have 4 spots. DM COACH and I will send the application details.";check()}
 function check(){const t=cap.value.trim();if(!t){alert("Paste a caption first");return}
 missing=[];let html="";checks.forEach(([name,re,fix])=>{const ok=re.test(t);if(!ok)missing.push(name);html+=`<div class="item"><b class="${ok?'ok':'miss'}">${ok?'✓':'○'} ${name}</b><p class="small">${ok?'Present in your caption.':fix}</p></div>`});
 last=6-missing.length;score.textContent=last;bar.style.width=(last/6*100)+"%";items.innerHTML=html;
-result.scrollIntoView({behavior:"smooth"})}
+reflux.textContent=missing.length?`Your score: ${last}/6. Missing lines are fixable — I break down one enrollment post every day.`:`Your score: ${last}/6. Every line is there — I break down one enrollment post every day.`;
+result.classList.remove("hidden");result.scrollIntoView({behavior:"smooth"})}
 function rerun(){cap.focus();cap.scrollIntoView({behavior:"smooth"})}
 function copyResult(){const t=`I scored ${last}/6${missing.length?`, missing: ${missing.join(", ")}`:" — built to get applications."}`;navigator.clipboard&&navigator.clipboard.writeText(t);dm.textContent=t+"  ✓ copied"}
 function shareCard(){const c=cv,x=c.getContext("2d");x.fillStyle="#0f1220";x.fillRect(0,0,1080,1350);x.fillStyle="#7c5cff";x.fillRect(0,0,1080,18);
