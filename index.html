@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Enrollment Post Checker — soft-gate prototype</title>
+<title>Enrollment Post Checker — free 6-point check</title>
 <meta property="og:title" content="Is your enrollment post missing the pieces that turn readers into applicants?">
 <meta property="og:description" content="Paste your caption. Get a free 6-point score in 10 seconds.">
 <style>
@@ -17,7 +17,7 @@ textarea{width:100%;min-height:150px;border-radius:14px;border:1px solid #343a66
 </style></head><body><main class="wrap">
 <span class="badge">Free tool · 10 seconds · no sign-up</span>
 <h1>Is your enrollment post built to get applications?</h1>
-<p class="sub">Paste the caption. You’ll instantly see your score and the first three gaps. The detailed rewrite fixes are sent by DM — no fake follow-check, no email wall.</p>
+<p class="sub">Paste the caption. You’ll instantly see your score and every gap. No fake follow-check, no email wall.</p>
 <section class="card"><label><b>1 · Paste your enrollment caption</b></label>
 <textarea id="cap" placeholder="Applications are open for January coaching for busy mums…"></textarea>
 <div class="row"><button class="primary" onclick="check()">Check my post →</button><button class="ghost" onclick="sample()">Try a sample</button></div>
@@ -26,30 +26,23 @@ textarea{width:100%;min-height:150px;border-radius:14px;border:1px solid #343a66
 <div id="items" class="grid"></div>
 <div class="row"><button class="ghost" onclick="rerun()">Edit &amp; re-check</button><button class="ghost" onclick="shareCard()">Download score card for Stories</button></div>
 <canvas id="cv" width="1080" height="1350" class="hidden"></canvas></section>
-<section id="gate" class="card hidden"><b>3 · Get the detailed fixes</b>
-<div class="lock" style="margin-top:14px"><div class="blur"><p>Rewrite for your opening hook…</p><p>Exact deadline + spots line to add…</p><p>Proof sentence that fits your program…</p><p>DM closing script for “how much?”…</p></div>
-<div class="overlay"><div><b>Follow @lanlanxiaoyi, then DM your score</b><p class="small">We reply with the fixes for your missing pieces. Honest soft gate: we don’t pretend to verify your follow.</p></div></div></div>
-<div class="row"><a class="btn primary" target="_blank" href="https://www.instagram.com/lanlanxiaoyi/">Follow @lanlanxiaoyi</a>
-<button class="ghost" onclick="copyDm()">Copy DM text</button></div><p id="dm" class="small"></p>
-<p class="small">Want the full picture? The paid 7-day Content &amp; Conversion Audit reviews your last 10 posts, 3 competitors, bio/pinned path and DM replies — founding price US$149, delivered in 48–72h.</p></section>
+<section class="card"><b>3 · One teardown a day</b><p class="small">Rule-based check — it reads structure, not quality. A low score means missing lines, not a bad offer.</p><div class="row"><a class="btn primary" target="_blank" href="https://www.instagram.com/lanlanxiaoyi/">Daily teardowns: @lanlanxiaoyi</a><button class="ghost" onclick="copyResult()">Copy result</button></div><p id="dm" class="small"></p></section>
 </main><script>
 const checks=[
-["Clear audience",/\b(for|coaching|program|programme|women|men|mums|moms|founders|creators|coaches)\b/i,"Name exactly who this is for in the first two lines."],
-["Deadline",/\b(close[sd]?|deadline|by|until|jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec|\d{1,2}[\/.-]\d{1,2})\b/i,"Add a real closing date."],
-["Limited spots",/\b(\d+\s*(spots|places|seats)|limited|only)\b/i,"State how many spots are actually open."],
-["Proof",/\b(client|result|lost|gained|testimonial|before|after|helped|worked with)\b/i,"Add one concrete client outcome or credential."],
+["Clear audience",/\b(women|men|mums|moms|founders|creators|coaches|busy|new)\b/i,"Name exactly who this is for in the first two lines."],
+["Deadline",/\b(closes?|deadline|until (jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec) \d{1,2}|(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec) \d{1,2}|\d{1,2}[\/.-]\d{1,2})\b/i,"Add a real closing date."],
+["Limited spots",/\b(\d+\s*(spots|places|seats)|limited spots)\b/i,"State how many spots are actually open."],
+["Proof",/\b(client|result|testimonial|helped|worked with|lost \d|gained)\b/i,"Add one concrete client outcome or credential."],
 ["Call to action",/\b(dm|comment|apply|link in bio|message|reply)\b/i,"Tell readers the one next action."],
-["Next step explained",/\b(application|call|form|details|next step|how it works|start)\b/i,"Explain what happens after they DM/apply."]];
+["Next step explained",/\b(application|call|form|next step|how it works)\b/i,"Explain what happens after they apply."]];
 let last=0,missing=[];
 function sample(){cap.value="January coaching is open for busy mums who want to lose weight without giving up family meals. Applications close Dec 30 and I have 4 spots. DM COACH and I will send the application details.";check()}
 function check(){const t=cap.value.trim();if(!t){alert("Paste a caption first");return}
 missing=[];let html="";checks.forEach(([name,re,fix])=>{const ok=re.test(t);if(!ok)missing.push(name);html+=`<div class="item"><b class="${ok?'ok':'miss'}">${ok?'✓':'○'} ${name}</b><p class="small">${ok?'Present in your caption.':fix}</p></div>`});
 last=6-missing.length;score.textContent=last;bar.style.width=(last/6*100)+"%";items.innerHTML=html;
-result.classList.remove("hidden");gate.classList.remove("hidden");
-dm.textContent=`DM text: AUDIT — I scored ${last}/6${missing.length?`, missing: ${missing.slice(0,3).join(", ")}`:""}. Please send my fixes.`;
 result.scrollIntoView({behavior:"smooth"})}
 function rerun(){cap.focus();cap.scrollIntoView({behavior:"smooth"})}
-function copyDm(){navigator.clipboard&&navigator.clipboard.writeText(dm.textContent.replace("DM text: ",""));dm.textContent+="  ✓ copied"}
+function copyResult(){const t=`I scored ${last}/6${missing.length?`, missing: ${missing.join(", ")}`:" — built to get applications."}`;navigator.clipboard&&navigator.clipboard.writeText(t);dm.textContent=t+"  ✓ copied"}
 function shareCard(){const c=cv,x=c.getContext("2d");x.fillStyle="#0f1220";x.fillRect(0,0,1080,1350);x.fillStyle="#7c5cff";x.fillRect(0,0,1080,18);
 x.fillStyle="#fff";x.font="700 54px system-ui";x.fillText("My enrollment post",90,220);x.font="900 260px system-ui";x.fillText(last+"/6",90,520);
 x.font="400 42px system-ui";x.fillStyle="#c9ccff";x.fillText(missing.length?"Next fix: "+missing[0]:"Built to get applications.",90,650);
